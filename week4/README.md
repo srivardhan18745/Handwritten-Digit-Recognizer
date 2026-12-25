@@ -3,7 +3,8 @@
 Draw a digit (0-9) on the sketchpad and the app shows the top-3 predictions with confidence.
 
 **Live demo:** https://handwritten-digit-recognizer-6tas.onrender.com
-**Demo video:** https://YOUR-VIDEO-LINK
+
+**Demo video:** https://drive.google.com/file/d/1yCGLe6m6m87DHSnd7AbOz6mrsI5H5Ice/view?usp=drivesdk
 
 The demo runs on a free server, so the first load after a quiet period can take up to a minute.
 
