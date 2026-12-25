@@ -68,8 +68,21 @@ def preprocess(drawing):
     crop = ink[rows[0]:rows[-1] + 1, cols[0]:cols[-1] + 1]
     h, w = crop.shape
 
-    k = max(3, int(max(h, w) // 15)) | 1
-    img = Image.fromarray(crop.astype(np.uint8)).filter(ImageFilter.MaxFilter(k))
+    # Match MNIST's stroke thickness (about 12% of the digit's size): measure the drawn stroke
+    # width, then thicken thin strokes or thin out very thick ones so loops (6, 8, 9, 0) stay open.
+    img = Image.fromarray(crop.astype(np.uint8))
+    mask = np.array(img) > 0
+    edge = mask & ~(np.array(img.point(lambda v: 255 if v > 0 else 0).filter(ImageFilter.MinFilter(3))) > 0)
+    stroke = 2.0 * mask.sum() / max(edge.sum(), 1)
+    target = 0.12 * max(h, w)
+    if stroke < 0.8 * target:
+        d = int(round((target - stroke) / 2))
+        if d >= 1:
+            img = img.filter(ImageFilter.MaxFilter(2 * d + 1))
+    elif stroke > 1.25 * target:
+        d = int(round((stroke - target) / 2))
+        if d >= 1:
+            img = img.filter(ImageFilter.MinFilter(2 * d + 1))
 
     scale = 20.0 / max(h, w)
     new_w, new_h = max(1, round(w * scale)), max(1, round(h * scale))
@@ -104,7 +117,7 @@ def run_app(drawing):
     return top3, preview
 
 # ---------------- Interface ----------------
-brush = gr.Brush(default_size=18, colors=["#000000"], color_mode="fixed")
+brush = gr.Brush(default_size=12, colors=["#000000"], color_mode="fixed")
 try:
     sketch = gr.Sketchpad(label="Draw a digit (0-9) here", brush=brush, canvas_size=(280, 280))
 except Exception:
