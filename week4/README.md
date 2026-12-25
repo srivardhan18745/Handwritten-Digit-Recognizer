@@ -1,14 +1,11 @@
----
-title: Handwritten Digit Recognizer
-emoji: ✏️
-colorFrom: blue
-colorTo: indigo
-sdk: gradio
-sdk_version: 6.33.1
-app_file: app.py
-pinned: false
----
+# Week 4: Handwritten Digit Recognizer (live demo)
 
-# Handwritten Digit Recognizer
+A Gradio sketchpad app: draw a digit (0-9) and see the top-3 predictions with confidence.
 
-Draw a digit and see the top-3 predictions with confidence. A small CNN trained on MNIST (with rotation and shift augmentation).
+**Live demo:** (link coming soon)
+
+## Files
+- `app.py`: the Gradio app (preprocessing, prediction, interface)
+- `model_weights.npz`: trained CNN weights
+- `requirements.txt`: dependencies
+- `week4.ipynb`: notebook where I built and tested the pipeline
